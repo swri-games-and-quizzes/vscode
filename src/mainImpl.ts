@@ -102,6 +102,8 @@ perf.mark('code/didStartCrashReporter');
 // to ensure that no 'logs' folder is created on disk at a
 // location outside of the portable directory
 // (https://github.com/microsoft/vscode/issues/56651)
+
+// Redirects Electron's default %APPDATA% log directory into the portable 'data' folder before Chromium initializes.
 if (portable.isPortable) {
 	app.setAppLogsPath(path.join(userDataPath, 'logs'));
 }
